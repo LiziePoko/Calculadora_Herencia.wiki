@@ -1,65 +1,136 @@
 Welcome to the Calculadora wiki!
 
-package calculadora1;
+ackage calculadoraconherencia;
 
-import javax.swing.*;
-public class calculadora1{
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void calculadora1(String[] args) {
-        int opcion = 0 ;
-        double numero1,numero2,s,r,m,d,p,raiz ; 
-        do{
-            opcion = Integer.parseInt(JOptionPane.showInputDialog("calculadora \n " +
-                    "1: suma \n"+
-                    "2: resta \n"+
-                    "3:multiplicacion \n"+
-                    "4:division \n"+
-                    "5:potencia\n"+
-                    "6:raiz \n"+
-                    "7:salir \n"+
-                    "\n INgresa una opcion:"));
-            switch (opcion)
-            {
-                case 1:
-                    numero1=Double.parseDouble(JOptionPane.showInputDialog("Ingresa el primer numero:"));
-                    numero2=Double.parseDouble(JOptionPane.showInputDialog("Ingresa el segundo numero:"));
-                    s=numero1+numero2;
-                    JOptionPane.showInputDialog(null,"la suma es"+s);
-                break;
-                case 2:
-                    numero1=Double.parseDouble(JOptionPane.showInputDialog("Ingresa el primer numero:"));
-                    numero2=Double.parseDouble(JOptionPane.showInputDialog("Ingresa el segundo numero:"));
-                     r=numero1-numero2;
-                    JOptionPane.showInputDialog(null,"la resta es"+r);
-                break;
-                case 3:
-                    numero1=Double.parseDouble(JOptionPane.showInputDialog("Ingresa el primer numero:"));
-                    numero2=Double.parseDouble(JOptionPane.showInputDialog("Ingresa el segundo numero:"));
-                    m=numero1*numero2;
-                    JOptionPane.showInputDialog(null,"la multiplicacion es"+m);
-                break;
-                case 4:
-                    numero1=Double.parseDouble(JOptionPane.showInputDialog("Ingresa el primer numero:"));
-                    numero2=Double.parseDouble(JOptionPane.showInputDialog("Ingresa el segundo numero:"));
-                    d=numero1/numero2;
-                    JOptionPane.showInputDialog(null,"la division  es"+d);
-                break;
-                case 5:
-                    numero1=Double.parseDouble(JOptionPane.showInputDialog("Ingresa el primer numero:"));
-                    numero2=Double.parseDouble(JOptionPane.showInputDialog("Ingresa el segundo numero:"));
-                    p=Math.pow(numero1, numero2);
-                    JOptionPane.showInputDialog(null,numero1+ " elevado a la " + numero2 + " es igual a " + p);
-                break;
-                case 6:
-                    numero1=Double.parseDouble(JOptionPane.showInputDialog("Ingresa el primer numero:"));
-                     raiz =Math.sqrt(numero1);
-                     JOptionPane.showInputDialog(null,"La raiz cuadrada de "+ numero1 +  " es: " + raiz);
-                break;                
-            }}
- while (opcion!=7);
-  }   
+public class CalculadoraConHerencia {
 
+     public static void main(String[] args) {
+        
+     double n1 = 10;
+     double n2 = 5;
+                
+        //suma
+        Suma sum = new Suma(n1,n2);
+        sum.mostrarResultado();
+        
+        //resta
+        Resta res = new Resta(n1,n2);
+        res.mostrarResultado();
+        
+        //multiplicacion
+        Multiplicacion mul = new Multiplicacion(n1,n2);
+        mul.mostrarResultado();
+        
+        //division
+        Division div = new Division(n1,n2);
+        div.mostrarResultado();
+    }
+    
+}
+
+
+
+package calculadoraconherencia;
+
+public class Operacion {
+ double n1;
+    double n2;
+    double res;
+    char operacion;
+    
+    public Operacion(double n1, double n2, char operacion) {  
+        this.n1 = n1;
+        this.n2 = n2;
+        this.operacion = operacion;
+    } 
+    public void mostrarResultado(){ 
+        System.out.println(this.n1+" "+this.operacion+" "+this.n2+" = "+this.res);   
+    }
+    
+    
+    public double getN1() {
+        return n1;
+    }
+    public void setN1(double n1) {
+        this.n1 = n1;
+    }
+    public double getN2() {
+        return n2;
+    }
+    public void setN2(double n2) {
+        this.n2 = n2;
+    }
+
+    public char getOperacion() {
+        return operacion;
+    }
+
+    public void setOperacion(char operacion) {
+        this.operacion = operacion;
+    }
+
+    public double getRes() {
+        return res;
+    }
+
+    public void setRes(double res) {
+        this.res = res;
+    }   
+}
+
+
+
+
+
+package calculadoraconherencia;
+
+public class Division extends Operacion{
+    double div = 0; 
+    public Division(double n1, double n2) {    
+        super(n1, n2, '/');
+        this.div = n1 / n2;
+        this.setRes(this.div);
+    }
+}
+
+
+
+
+package calculadoraconherencia;
+
+public class Multiplicacion extends Operacion{
+    double multi;  
+    public Multiplicacion(double n1, double n2) {      
+        super(n1, n2, '*');
+        this.multi = n1 * n2;
+        this.setRes(this.multi);
+    }
+}
+
+
+
+
+package calculadoraconherencia;
+
+public class Resta extends Operacion{
+    double resta;
+    public Resta(double n1, double n2) {     
+        super(n1, n2, '-');
+        this.resta = n1 - n2;
+        this.setRes(this.resta);
+    }
+}
+
+
+
+package calculadoraconherencia;
+
+public class Suma extends Operacion{
+    double suma;
+    public Suma(double n1, double n2) {    
+        super(n1, n2, '+');
+        this.suma = n1 + n2;
+        this.setRes(this.suma);
+    }
 }
